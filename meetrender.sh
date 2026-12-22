@@ -45,7 +45,8 @@ TOTAL=${#FRAMES[@]}; [ "$TOTAL" -eq $((LAST - FIRST + 1)) ] || die "could not re
 path() { echo "${FRAMES[$(($1 - FIRST))]}"; }
 finished() { local n=0 f; for f in "${FRAMES[@]}"; do [ -s "$f" ] && n=$((n + 1)); done; echo $n; }
 drop_empty() { local f; for f in "${FRAMES[@]}"; do [ -f "$f" ] && [ ! -s "$f" ] && rm -f "$f"; done; }
-remote() { ssh -n -o BatchMode=yes -o ConnectTimeout=8 "$HELPER" "$@"; }
+# ServerAlive: without it, ssh waits for a helper that was switched off until the network gives up, which can take hours.
+remote() { ssh -n -o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=4 "$HELPER" "$@"; }
 here() { "$BLENDER" -b "$DIR/$NAME" --python-expr "$SHARE" -s "$FIRST" -e "$LAST" -a >>"$LOG/here.log" 2>&1; }
 
 helper() {

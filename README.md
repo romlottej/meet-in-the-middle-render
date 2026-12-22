@@ -38,12 +38,12 @@ Blender starts again for every chunk. If your scene takes long to open, use a bi
 
 ## If something goes wrong
 
-- **The helper disappears:** this computer finishes alone.
+- **The helper disappears:** this computer notices after about 25 seconds and finishes alone.
 - **You stop it or the power goes out:** run the same command again. Frames that are finished stay, gaps are filled.
 - **You changed the scene:** delete the old frames first, because finished frames are never rendered again.
 
 After stopping with Ctrl+C, the helper may still finish the chunk it is working on.
 
-Tested with Blender 5.3 on two Linux computers. The macOS version is untested.
+Tested with Blender 5.3 on two Linux computers. The macOS version is untested. Tests: `pip install pytest`, then `pytest`. They use a pretend Blender and a pretend helper.
 
 Idea and testing: Bence Gregus. The code was written with Claude Code. MIT licence.
